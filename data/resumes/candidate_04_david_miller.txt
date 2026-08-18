@@ -1,0 +1,15 @@
+David Miller - IT Systems Administrator & Technical Support
+[Fictional Candidate Profile for Technical Evaluation]
+==================================================
+
+Email: david.miller@example.com | Phone: 555-0104 | Austin, TX
+Summary: IT Systems Administrator with 4.0 years of experience in network management, desktop support, and hardware administration.
+Technical Skills: Windows Server, Linux, Bash, Active Directory, Network Administration, Hardware Troubleshooting, Basic Python, Help Desk
+Experience:
+Systems Administrator | LoneStar Tech Solutions (2021 - Present | 3.0 years)
+- Administered enterprise Windows and Linux servers, managing Active Directory and user permissions.
+- Automated basic routine system maintenance tasks using Bash and small Python scripts.
+IT Support Specialist | Austin Digital (2019 - 2021 | 1.0 year)
+- Provided Tier 2 hardware, networking, and software support across 500+ workstations.
+Education: Associate Degree in Information Technology, Austin Community College (2019)
+Certifications: CompTIA Network+, CompTIA Security+

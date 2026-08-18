@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Resume Screening & Ranking Agent with deterministic scoring and evidence-based matching.">
+    <title>Resume Screening AI Agent | Interactive Dashboard</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Background glow ambient effects -->
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <div class="app-container">
+        <!-- Top Navbar -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">Resume Screening <span class="gradient-text">AI Agent</span></h1>
+                    <p class="brand-subtitle">Deterministic Scoring · Evidence-Based Matching · Hybrid NLP</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <div class="status-badge" id="providerBadge">
+                    <span class="pulse-dot"></span>
+                    <span id="providerText">Groq LLaMA-3.3-70B · Active</span>
+                </div>
+                <div class="model-badge">all-MiniLM-L6-v2 Embeddings</div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout -->
+        <main class="main-layout">
+            <!-- Left Sidebar: Controls & Inputs -->
+            <section class="sidebar-panel">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="step-num">1</span>
+                            <h2>Job Description (JD)</h2>
+                        </div>
+                        <button class="btn-text" id="btnResetJd" title="Load default JD">Reset to Sample JD</button>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="jdInput" class="custom-textarea" rows="8" placeholder="Paste Job Description here..."></textarea>
+                        <div class="textarea-footer">
+                            <span id="jdCharCount" class="char-count">0 characters</span>
+                            <span class="hint">Includes Mandatory, Required & Preferred skills</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="step-num">2</span>
+                            <h2>Candidate Resumes</h2>
+                        </div>
+                        <span class="badge-count" id="resumesCountBadge">10 Resumes</span>
+                    </div>
+
+                    <!-- Source Selector Tabs -->
+                    <div class="tab-group">
+                        <button class="tab-btn active" id="tabSampleResumes" data-target="sample">Sample Resumes (10)</button>
+                        <button class="tab-btn" id="tabUploadResumes" data-target="upload">Upload Custom Files</button>
+                    </div>
+
+                    <!-- Sample Resumes View -->
+                    <div class="tab-content active" id="sampleResumesView">
+                        <div class="sample-resumes-list" id="sampleResumesList">
+                            <!-- Populated dynamically -->
+                            <div class="loading-spinner-sm">Loading sample dataset...</div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Upload View -->
+                    <div class="tab-content" id="uploadResumesView">
+                        <div class="drop-zone" id="dropZone">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p><strong>Click to browse</strong> or drag & drop</p>
+                            <span class="drop-hint">PDF, DOCX, or TXT files supported</span>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt" class="hidden-input">
+                        </div>
+                        <div class="uploaded-files-list" id="uploadedFilesList"></div>
+                    </div>
+
+                    <!-- LLM Mode Selector -->
+                    <div class="form-group settings-group">
+                        <label for="llmModeSelect" class="form-label">Inference Engine</label>
+                        <select id="llmModeSelect" class="custom-select">
+                            <option value="groq" selected>⚡ Groq (LLaMA-3.3-70B - Ultra Fast)</option>
+                            <option value="mock">🧪 Offline Mock LLM (Deterministic Instant)</option>
+                        </select>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button class="btn-primary" id="btnRunScreening">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Run AI Screening & Ranking</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Main Area: Analytics & Ranked Shortlist -->
+            <section class="content-panel">
+                <!-- Summary KPI Cards -->
+                <div class="kpi-grid" id="kpiGrid">
+                    <div class="kpi-card glass-card">
+                        <div class="kpi-label">Candidates Evaluated</div>
+                        <div class="kpi-value" id="kpiTotal">0</div>
+                        <div class="kpi-sub" id="kpiSuccess">0 succeeded · 0 errors</div>
+                    </div>
+                    <div class="kpi-card glass-card accent-green">
+                        <div class="kpi-label">Top Candidate</div>
+                        <div class="kpi-value" id="kpiTopName">--</div>
+                        <div class="kpi-sub" id="kpiTopScore">Score: --</div>
+                    </div>
+                    <div class="kpi-card glass-card accent-blue">
+                        <div class="kpi-label">Average Score</div>
+                        <div class="kpi-value" id="kpiAvgScore">--</div>
+                        <div class="kpi-sub">Out of 100.0</div>
+                    </div>
+                    <div class="kpi-card glass-card accent-purple">
+                        <div class="kpi-label">Qualified Matches</div>
+                        <div class="kpi-value" id="kpiQualified">--</div>
+                        <div class="kpi-sub" id="kpiStrongCount">0 strong / 0 potential</div>
+                    </div>
+                </div>
+
+                <!-- Live Progress Box (Hidden when idle) -->
+                <div class="progress-card glass-card hidden" id="progressCard">
+                    <div class="progress-header">
+                        <div class="progress-title">
+                            <span class="spinner"></span>
+                            <span id="progressMessage">Screening in progress...</span>
+                        </div>
+                        <span class="progress-pct" id="progressPct">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-log" id="progressLog"></div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="card glass-card results-container">
+                    <div class="results-toolbar">
+                        <div class="toolbar-left">
+                            <h2>Ranked Candidates Shortlist</h2>
+                            <span class="role-badge" id="resultsRoleBadge">Job: Senior Machine Learning Engineer</span>
+                        </div>
+                        <div class="toolbar-actions">
+                            <button class="btn-secondary btn-sm" id="btnDownloadJson" disabled>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                JSON
+                            </button>
+                            <button class="btn-secondary btn-sm" id="btnDownloadCsv" disabled>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                CSV
+                            </button>
+                            <button class="btn-secondary btn-sm" id="btnDownloadExcel" disabled>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>
+                                Excel (.xlsx)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search and Filter Bar -->
+                    <div class="filter-bar">
+                        <div class="search-input-wrapper">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="searchInput" placeholder="Search by candidate name or skill...">
+                        </div>
+                        <div class="filter-pills" id="filterPills">
+                            <button class="filter-pill active" data-filter="all">All (<span id="countAll">0</span>)</button>
+                            <button class="filter-pill" data-filter="strong_match">Strong Match (<span id="countStrong">0</span>)</button>
+                            <button class="filter-pill" data-filter="potential_match">Potential (<span id="countPotential">0</span>)</button>
+                            <button class="filter-pill" data-filter="weak_match">Weak (<span id="countWeak">0</span>)</button>
+                        </div>
+                    </div>
+
+                    <!-- Candidate Cards Stream -->
+                    <div class="candidates-list" id="candidatesList">
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-icon">📋</div>
+                            <h3>Ready to Screen Candidates</h3>
+                            <p>Click <strong>"Run AI Screening & Ranking"</strong> to evaluate the candidates against the job description using Groq LLaMA 3.3 and local sentence-transformers.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Candidate Detail Modal -->
+    <div class="modal-backdrop hidden" id="candidateModal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-subheading" id="modalSourceFile">candidate_01_alice_chen.pdf</div>
+                    <h2 class="modal-title" id="modalCandidateName">Alice Chen</h2>
+                </div>
+                <button class="modal-close" id="btnModalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

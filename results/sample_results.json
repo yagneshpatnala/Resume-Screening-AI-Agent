@@ -1,0 +1,300 @@
+{
+  "job_title": "Machine Learning Engineer",
+  "generated_at": "2026-08-17T04:17:11.752943+00:00",
+  "config": {
+    "llm_model": "gpt-4o-mini",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "weights": {
+      "semantic": 0.4,
+      "skill": 0.25,
+      "experience": 0.15,
+      "education": 0.1,
+      "llm": 0.1
+    }
+  },
+  "counts": {
+    "processed": 10,
+    "succeeded": 10,
+    "failed": 0
+  },
+  "results": [
+    {
+      "rank": 1,
+      "candidate_name": "Alice Chen",
+      "source_file": "candidate_01_alice_chen.pdf",
+      "semantic_score": 83.94,
+      "skill_score": 100.0,
+      "experience_score": 100.0,
+      "education_score": 100.0,
+      "llm_score": 100.0,
+      "mandatory_penalty": 0.0,
+      "final_score": 93.58,
+      "matched_skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Machine Learning",
+        "Docker"
+      ],
+      "missing_skills": [],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in PyTorch",
+        "Strong background in NLP"
+      ],
+      "concerns": [],
+      "recommendation": "strong_match"
+    },
+    {
+      "rank": 2,
+      "candidate_name": "Grace Hopper",
+      "source_file": "candidate_07_grace_hopper.pdf",
+      "semantic_score": 83.76,
+      "skill_score": 100.0,
+      "experience_score": 100.0,
+      "education_score": 100.0,
+      "llm_score": 100.0,
+      "mandatory_penalty": 0.0,
+      "final_score": 93.5,
+      "matched_skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Machine Learning",
+        "Docker"
+      ],
+      "missing_skills": [],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in PyTorch",
+        "Strong background in NLP"
+      ],
+      "concerns": [],
+      "recommendation": "strong_match"
+    },
+    {
+      "rank": 3,
+      "candidate_name": "Dr. James Wilson",
+      "source_file": "candidate_10_james_wilson.pdf",
+      "semantic_score": 80.41,
+      "skill_score": 100.0,
+      "experience_score": 100.0,
+      "education_score": 100.0,
+      "llm_score": 100.0,
+      "mandatory_penalty": 0.0,
+      "final_score": 92.16,
+      "matched_skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Machine Learning",
+        "Docker"
+      ],
+      "missing_skills": [],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in PyTorch",
+        "Strong background in NLP"
+      ],
+      "concerns": [],
+      "recommendation": "strong_match"
+    },
+    {
+      "rank": 4,
+      "candidate_name": "Carol Danvers",
+      "source_file": "candidate_03_carol_danvers.pdf",
+      "semantic_score": 77.64,
+      "skill_score": 100.0,
+      "experience_score": 100.0,
+      "education_score": 100.0,
+      "llm_score": 100.0,
+      "mandatory_penalty": 0.0,
+      "final_score": 91.06,
+      "matched_skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Machine Learning",
+        "Docker"
+      ],
+      "missing_skills": [],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in PyTorch",
+        "Strong background in NLP"
+      ],
+      "concerns": [],
+      "recommendation": "strong_match"
+    },
+    {
+      "rank": 5,
+      "candidate_name": "Harry Potter",
+      "source_file": "candidate_08_harry_potter.txt",
+      "semantic_score": 77.28,
+      "skill_score": 100.0,
+      "experience_score": 100.0,
+      "education_score": 100.0,
+      "llm_score": 100.0,
+      "mandatory_penalty": 0.0,
+      "final_score": 90.91,
+      "matched_skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Machine Learning",
+        "Docker"
+      ],
+      "missing_skills": [],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in PyTorch",
+        "Strong background in NLP"
+      ],
+      "concerns": [],
+      "recommendation": "strong_match"
+    },
+    {
+      "rank": 6,
+      "candidate_name": "Isabel Torres",
+      "source_file": "candidate_09_isabel_torres.pdf",
+      "semantic_score": 66.76,
+      "skill_score": 40.0,
+      "experience_score": 100.0,
+      "education_score": 100.0,
+      "llm_score": 70.0,
+      "mandatory_penalty": 10.0,
+      "final_score": 58.7,
+      "matched_skills": [
+        "Python",
+        "Docker"
+      ],
+      "missing_skills": [
+        "PyTorch",
+        "NLP",
+        "Machine Learning"
+      ],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in Docker"
+      ],
+      "concerns": [
+        "Missing required skills: PyTorch, NLP, Machine Learning"
+      ],
+      "recommendation": "potential_match"
+    },
+    {
+      "rank": 7,
+      "candidate_name": "Bob Smith",
+      "source_file": "candidate_02_bob_smith.docx",
+      "semantic_score": 67.32,
+      "skill_score": 40.0,
+      "experience_score": 100.0,
+      "education_score": 70.0,
+      "llm_score": 70.0,
+      "mandatory_penalty": 10.0,
+      "final_score": 55.93,
+      "matched_skills": [
+        "Python",
+        "Docker"
+      ],
+      "missing_skills": [
+        "PyTorch",
+        "NLP",
+        "Machine Learning"
+      ],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in Docker"
+      ],
+      "concerns": [
+        "Missing required skills: PyTorch, NLP, Machine Learning"
+      ],
+      "recommendation": "potential_match"
+    },
+    {
+      "rank": 8,
+      "candidate_name": "Eva Martinez",
+      "source_file": "candidate_05_eva_martinez.pdf",
+      "semantic_score": 59.12,
+      "skill_score": 40.0,
+      "experience_score": 100.0,
+      "education_score": 70.0,
+      "llm_score": 70.0,
+      "mandatory_penalty": 10.0,
+      "final_score": 52.65,
+      "matched_skills": [
+        "Python",
+        "Machine Learning"
+      ],
+      "missing_skills": [
+        "PyTorch",
+        "NLP",
+        "Docker"
+      ],
+      "strengths": [
+        "Strong background in Python",
+        "Strong background in Machine Learning"
+      ],
+      "concerns": [
+        "Missing required skills: PyTorch, NLP, Docker"
+      ],
+      "recommendation": "potential_match"
+    },
+    {
+      "rank": 9,
+      "candidate_name": "David Miller",
+      "source_file": "candidate_04_david_miller.txt",
+      "semantic_score": 62.94,
+      "skill_score": 20.0,
+      "experience_score": 100.0,
+      "education_score": 30.0,
+      "llm_score": 70.0,
+      "mandatory_penalty": 10.0,
+      "final_score": 45.18,
+      "matched_skills": [
+        "Python"
+      ],
+      "missing_skills": [
+        "PyTorch",
+        "NLP",
+        "Machine Learning",
+        "Docker"
+      ],
+      "strengths": [
+        "Strong background in Python"
+      ],
+      "concerns": [
+        "Missing required skills: PyTorch, NLP, Machine Learning, Docker",
+        "Education does not meet technical degree requirement"
+      ],
+      "recommendation": "potential_match"
+    },
+    {
+      "rank": 10,
+      "candidate_name": "Frank Wright",
+      "source_file": "candidate_06_frank_wright.docx",
+      "semantic_score": 53.34,
+      "skill_score": 0.0,
+      "experience_score": 100.0,
+      "education_score": 30.0,
+      "llm_score": 70.0,
+      "mandatory_penalty": 15.0,
+      "final_score": 31.34,
+      "matched_skills": [],
+      "missing_skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Machine Learning",
+        "Docker"
+      ],
+      "strengths": [],
+      "concerns": [
+        "Missing required skills: Python, PyTorch, NLP, Machine Learning, Docker",
+        "Education does not meet technical degree requirement"
+      ],
+      "recommendation": "potential_match"
+    }
+  ],
+  "errors": []
+}

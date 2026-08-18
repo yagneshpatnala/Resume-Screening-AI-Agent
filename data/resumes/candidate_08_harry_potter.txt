@@ -1,0 +1,14 @@
+Harry Potter - Junior Machine Learning Engineer / Recent Graduate
+[Fictional Candidate Profile for Technical Evaluation]
+==================================================
+
+Email: harry.potter@example.com | Phone: 555-0108 | London, UK
+Summary: Highly motivated recent graduate with 0.5 years of industry internship experience in Machine Learning and PyTorch. Strong academic foundation in NLP and deep learning.
+Technical Skills: Python, PyTorch, Natural Language Processing, Machine Learning, Deep Learning, Docker, SQL, Git, NumPy, Scikit-Learn
+Experience:
+Machine Learning Intern | MagicData Labs (Jan 2024 - Jun 2024 | 0.5 years)
+- Trained baseline NLP classification models in PyTorch using HuggingFace transformers.
+- Packaged model inference scripts into Docker containers and pushed to registry.
+- Wrote SQL scripts to clean and aggregate academic benchmark datasets.
+Education: B.S. in Computer Science, University College London (Graduated Dec 2023, First Class Honours)
+Academic Projects: Built real-time sentiment analysis web service using PyTorch, FastAPI, and Docker as final capstone thesis.

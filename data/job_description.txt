@@ -1,0 +1,37 @@
+Job Title: Senior Machine Learning Engineer
+Department: Artificial Intelligence & Machine Learning
+Location: San Francisco, CA (Hybrid / Remote)
+Employment Type: Full-Time
+
+About the Role:
+We are seeking an experienced and passionate Senior Machine Learning Engineer to join our Applied AI team. In this role, you will design, build, train, and deploy production-grade machine learning models and large language model (LLM) systems at scale.
+
+Key Responsibilities:
+- Design, implement, and deploy scalable machine learning and deep learning architectures into high-throughput production environments.
+- Develop, fine-tune, and evaluate Natural Language Processing (NLP) and transformer-based models for text understanding, retrieval, and generation.
+- Build robust, reproducible data and training pipelines using modern MLOps tooling.
+- Collaborate closely with software engineering, infrastructure, and product teams to integrate AI capabilities into customer-facing applications.
+- Monitor, benchmark, and optimize model inference latency, throughput, and accuracy in production.
+
+Requirements & Qualifications:
+Mandatory Skills (Must-Have):
+- Python (Expert proficiency in writing clean, modular, production-grade code)
+- PyTorch (Extensive hands-on deep learning model development experience)
+- Natural Language Processing / NLP (Demonstrated expertise in transformers, text embeddings, and LLM fine-tuning)
+
+Required Skills:
+- Machine Learning & Deep Learning fundamentals (Supervised/Unsupervised learning, loss functions, optimization)
+- Docker & Containerization for containerized microservices
+- SQL and relational / vector database concepts
+- Git version control and collaborative development
+
+Preferred / Nice-to-Have Skills:
+- Kubernetes (K8s) cluster orchestration
+- Cloud platforms (Amazon Web Services / AWS or Google Cloud Platform / GCP)
+- MLOps tooling (MLflow, Weights & Biases, Kubeflow)
+- Fast inference engines (TensorRT, ONNX, vLLM)
+- CI/CD automated deployment pipelines
+
+Education & Experience Requirements:
+- Minimum 3.0+ years of professional software engineering and machine learning experience in industry.
+- Bachelor's, Master's, or Ph.D. in Computer Science, Data Science, Artificial Intelligence, or a related quantitative engineering field.
